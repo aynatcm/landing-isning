@@ -1,0 +1,2945 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+const team = [
+  "/impacto/person-one.jpeg",
+  "/impacto/person-two.jpeg",
+  "/impacto/person-three.jpeg",
+];
+
+const impactStats = [
+  {
+    n: "06",
+    label: "Meses creando",
+    icon: "/impacto/icon-megaphone.png",
+  },
+  {
+    n: "00+",
+    label: "Proyectos completados",
+    icon: "/impacto/icon-thumbs.png",
+  },
+  {
+    n: "00+",
+    label: "Marcas atendidas",
+    icon: "/impacto/icon-target.png",
+  },
+  {
+    n: "00+",
+    label: "Piezas diseñadas",
+    icon: "/impacto/icon-heart.png",
+  },
+  {
+    n: "00+",
+    label: "Sitios web desarrollados",
+    icon: "/impacto/icon-web.png",
+  },
+];
+
+const designProjects = [
+  {
+    name: "Guralnick Gilliland and Garcia",
+    img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&h=700&fit=crop",
+  },
+  {
+    name: "Desert Alarm",
+    img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=500&h=700&fit=crop",
+  },
+  {
+    name: "Desert Law Group",
+    img: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=500&h=700&fit=crop",
+  },
+  {
+    name: "Hartunian Law Firm",
+    img: "https://images.unsplash.com/photo-1564564321837-a57b7070ac4f?w=500&h=700&fit=crop",
+  },
+];
+
+const webPills = [
+  "Landing pages",
+  "Sitios web corporativos",
+  "Experiencias móviles",
+  "Soluciones web personalizadas",
+  "Rediseños de sitios web",
+  "Páginas optimizadas para SEO",
+  "Interfaces enfocadas en conversiones",
+  "Mantenimiento de sitios web",
+];
+
+const portfolioShots = [
+  "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop",
+  "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&h=400&fit=crop",
+  "https://images.unsplash.com/photo-1547658719-da2b51169166?w=600&h=400&fit=crop",
+  "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?w=600&h=400&fit=crop",
+  "https://images.unsplash.com/photo-1559028012-481c04fa702d?w=600&h=400&fit=crop",
+  "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&h=400&fit=crop",
+  "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=400&fit=crop",
+  "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&h=400&fit=crop",
+];
+
+const webProcess = [
+  {
+    n: "01",
+    t: "Analizar",
+    d: "Definimos objetivos, contenido, audiencia y funcionalidades.",
+    tone: "white",
+  },
+  {
+    n: "02",
+    t: "Estructurar",
+    d: "Organizamos la información y desarrollamos la arquitectura del sitio.",
+    tone: "yellow",
+  },
+  {
+    n: "03",
+    t: "Diseñar",
+    d: "Creamos una experiencia visual alineada con la identidad de la marca.",
+    tone: "black",
+  },
+  {
+    n: "04",
+    t: "Desarrollar",
+    d: "Convertimos el diseño en una experiencia digital funcional y adaptable.",
+    tone: "black",
+  },
+  {
+    n: "05",
+    t: "Optimizar",
+    d: "Revisamos rendimiento, navegación, SEO y experiencia móvil.",
+    tone: "white",
+  },
+  {
+    n: "06",
+    t: "Publicar",
+    d: "Lanzamos el sitio y preparamos su mantenimiento y crecimiento.",
+    tone: "yellow",
+  },
+];
+
+const designProcess = [
+  {
+    n: "01",
+    t: "Comprender",
+    d: "Analizamos la marca, sus objetivos, su audiencia y sus necesidades.",
+    tone: "white",
+  },
+  {
+    n: "02",
+    t: "Explorar",
+    d: "Desarrollamos conceptos y direcciones visuales con una intención clara.",
+    tone: "yellow",
+  },
+  {
+    n: "03",
+    t: "Crear",
+    d: "Convertimos las ideas en soluciones visuales funcionales y atractivas.",
+    tone: "black",
+  },
+  {
+    n: "04",
+    t: "Refinar",
+    d: "Ajustamos detalles, consistencia y jerarquía hasta que cada pieza encaje.",
+    tone: "black",
+  },
+  {
+    n: "05",
+    t: "Entregar",
+    d: "Preparamos cada pieza para su aplicación en medios digitales, impresos y publicitarios.",
+    tone: "white",
+  },
+];
+
+const featuredSites = [
+  {
+    title: "Desert Willow Dentistry",
+    meta: "Rebranding Completed",
+    desc: "A refreshed visual identity and redesigned website experience that modernized the practice's online presence while strengthening brand consistency.",
+    img: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=900&h=600&fit=crop",
+    invert: false,
+  },
+  {
+    title: "Exodus CBD",
+    meta: "12 Pages",
+    desc: "A clean, product-focused website designed to showcase premium CBD products through a modern shopping experience.",
+    img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=900&h=600&fit=crop",
+    invert: true,
+  },
+  {
+    title: "Alzheimer's Coachella Valley",
+    meta: "36 Pages",
+    desc: "A comprehensive nonprofit website providing educational resources, support services, events, and community outreach.",
+    img: "https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?w=900&h=600&fit=crop",
+    invert: false,
+  },
+  {
+    title: "Preserve Home Care",
+    meta: "20 Pages",
+    desc: "A compassionate and accessible website designed to help families connect with quality home care services.",
+    img: "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?w=900&h=600&fit=crop",
+    invert: true,
+  },
+  {
+    title: "MyJump",
+    meta: "16 Pages",
+    desc: "A media-driven platform focused on inspiring stories, television appearances, and community engagement.",
+    img: "https://images.unsplash.com/photo-1540962351504-370b2e230e94?w=900&h=600&fit=crop",
+    invert: false,
+  },
+  {
+    title: "Vallejo Gallery",
+    meta: "30 pages · 3,000+ Products",
+    desc: "One of the largest projects completed this semester, featuring a full eCommerce migration, product organization, and search optimization.",
+    img: "https://images.unsplash.com/photo-1578321272176-b7bbc0679853?w=900&h=600&fit=crop",
+    invert: true,
+  },
+];
+
+const comingSoon = [
+  "HVAC & Plumbing",
+  "Property Disputes",
+  "Personal Injury",
+  "DA32 Gaming",
+  "Security Team",
+  "Desert Maxillofacial",
+  "Guide Dogs of the Desert",
+  "GodSun Entertainment",
+];
+
+const highlights = [
+  { label: "Custom Website Design", tone: "gray" },
+  { label: "Full Website Development", tone: "gray" },
+  { label: "Approximately 15-Day Turnaround", tone: "black" },
+  { label: "Content Strategy & Copywriting", tone: "yellow" },
+  { label: "Cross-Department Collaboration", tone: "gradient" },
+];
+
+function Logo({
+  className = "",
+  height = 42,
+}: {
+  className?: string;
+  height?: number;
+}) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/brand/isning-logo.png"
+      alt="ISNING MULTIMEDIA"
+      className={`brand-logo ${className}`.trim()}
+      style={{ height, width: "auto" }}
+      draggable={false}
+    />
+  );
+}
+
+/** Play dots on upward arcs — center sits below hero; angles 180–360 = top half */
+const ORBIT_PLAYS = [
+  { a: 205, r: "42vw", s: 26 },
+  { a: 228, r: "58vw", s: 30 },
+  { a: 248, r: "34vw", s: 24 },
+  { a: 265, r: "72vw", s: 28 },
+  { a: 278, r: "48vw", s: 22 },
+  { a: 298, r: "64vw", s: 26 },
+  { a: 318, r: "38vw", s: 24 },
+  { a: 335, r: "78vw", s: 28 },
+  { a: 352, r: "54vw", s: 22 },
+];
+
+function useReveal() {
+  const ref = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    const root = ref.current;
+    if (!root) return;
+    const els = root.querySelectorAll(".reveal");
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) e.target.classList.add("in");
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  return ref;
+}
+
+export default function Page() {
+  const pageRef = useReveal();
+
+  return (
+    <main ref={pageRef as React.RefObject<HTMLElement>} className="page">
+      {/* 1. HERO */}
+      <section className="hero">
+        <div className="hero-glow" aria-hidden />
+        <div className="hero-glow hero-glow-core" aria-hidden />
+
+        <div className="orbit-system" aria-hidden>
+          <span className="orbit o1" />
+          <span className="orbit o2" />
+          <span className="orbit o3" />
+          <span className="orbit o4" />
+          <span className="orbit o5" />
+          {ORBIT_PLAYS.map((p, i) => (
+            <i
+              key={i}
+              className="orbit-play"
+              style={{
+                ["--a" as string]: `${p.a}deg`,
+                ["--r" as string]: p.r,
+                width: p.s,
+                height: p.s,
+                animationDelay: `${i * 0.35}s`,
+              }}
+            />
+          ))}
+        </div>
+
+        <div className="hero-content">
+          <header className="brand-lockup reveal">
+            <Logo height={48} />
+          </header>
+
+          <h1 className="reveal">
+            Informe Creativo de
+            <br />
+            mitad de Año 2026
+          </h1>
+          <p className="hero-lead reveal">
+            Seis meses de ideas, diseño y experiencias digitales creadas para
+            ayudar a cada marca a destacar.
+          </p>
+          <p className="hero-dates reveal">Enero — Junio 2026</p>
+          <a className="btn-gold reveal" href="#informe">
+            Explorar el informe
+          </a>
+        </div>
+      </section>
+
+      {/* 2. CREANDO — overlaps hero */}
+      <section className="creando" id="informe">
+        <div className="creando-glow" aria-hidden />
+        <div className="creando-panel">
+          <h2 className="creando-title reveal">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/creando-ref-lg.png"
+              alt="Medio Año Creando"
+              draggable={false}
+            />
+          </h2>
+
+          <p className="creando-copy reveal">
+            Durante la primera mitad del año, los departamentos de Diseño
+            Gráfico y Desarrollo Web transformaron ideas, estrategias y
+            objetivos comerciales en soluciones visuales claras, funcionales y
+            memorables.
+          </p>
+          <p className="creando-copy muted reveal">
+            Este informe reúne una selección de los proyectos que mejor
+            representan nuestra evolución creativa, colaboración y compromiso
+            con cada cliente.
+          </p>
+        </div>
+      </section>
+
+      {/* 3. IMPACTO — yellow pillar is leftmost of the team row, extends into mountain */}
+      <section className="impacto">
+        <div className="impacto-compose reveal">
+          <div className="impacto-pillar" aria-hidden>
+            <div className="yellow-pillar" />
+          </div>
+
+          <div className="impacto-main">
+            <div className="team-row">
+              {team.map((src, i) => (
+                <figure key={i} className={`team-card team-${i + 1}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={src} alt={`Miembro del equipo ${i + 1}`} />
+                </figure>
+              ))}
+            </div>
+
+            <div className="stats">
+              <h2>
+                Nuestros números
+                <br />
+                <span>de Impacto</span>
+              </h2>
+              <div className="stats-grid">
+                {impactStats.map(({ n, label, icon }, i) => (
+                  <article key={i} className="stat-card">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img className="stat-ico" src={icon} alt="" />
+                    <div>
+                      <strong>{n}</strong>
+                      <span>{label}</span>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+        {/* Mountain stays outside impacto-compose so it can extend below it. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="peak-bg" src="/impacto/montain-final.png" alt="" />
+      </section>
+
+      {/* 4. DISEÑO GRÁFICO INTRO */}
+      <section className="dg-intro">
+        <span className="badge-03 reveal">03</span>
+        <h2 className="reveal">
+          <span className="gold">Diseño</span>
+          <br />
+          Gráfico
+        </h2>
+        <p className="reveal">
+          Creamos piezas que comunican con claridad, fortalecen identidades y
+          mantienen cada marca consistente en todos sus canales.
+        </p>
+        <div className="device-collage reveal">
+          <img
+            className="image-diseno"
+            src="/impacto/graphic-mockup.png"
+            alt=""
+          />
+        </div>
+      </section>
+
+      {/* 5. DISEÑAR CON PROPÓSITO */}
+      <section className="proposito">
+        <div className="pill-label reveal">Lo que desarrollamos:</div>
+        <ul className="service-line reveal">
+          {[
+            "Identidad de marca",
+            "Contenido para redes sociales",
+            "Campañas publicitarias",
+            "Presentaciones",
+            "Materiales impresos",
+            "Diseño para sitios web",
+          ].map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </ul>
+
+        <h2 className="reveal">
+          <span className="white">Diseñar</span>
+          <span className="script">con</span>
+          <span className="serif">
+            Propósito
+            <svg className="pen" viewBox="0 0 48 48" aria-hidden>
+              <path d="M8 40 L20 8 L28 12 L16 44 Z" fill="#111" />
+              <circle cx="34" cy="14" r="3" fill="#111" />
+              <path
+                d="M28 12 Q34 10 34 14"
+                stroke="#111"
+                strokeWidth="2"
+                fill="none"
+              />
+            </svg>
+          </span>
+        </h2>
+
+        <div className="q-row reveal">
+          <p>Cada pieza comienza con una pregunta:</p>
+          <p>¿Qué necesita comunicar la marca?</p>
+        </div>
+        <p className="proposito-body reveal">
+          A partir de ahí, combinamos estrategia, jerarquía visual y creatividad
+          para desarrollar diseños que no solo se ven bien, sino que cumplen una
+          función.
+        </p>
+
+        <div className="claro-wrap reveal">
+          <h3 className="claro">
+            Claro. <span>Consistente</span>
+          </h3>
+          <div className="orb" aria-hidden />
+          <div className="cube" aria-hidden />
+        </div>
+
+        <div className="glass reveal">
+          <h3>Nuestro Proceso de Diseño</h3>
+          <div className="process-grid five">
+            {designProcess.map((c) => (
+              <article key={c.n} className={`p-card ${c.tone}`}>
+                <span className="num">{c.n}</span>
+                <h4>{c.t}</h4>
+                <p>{c.d}</p>
+              </article>
+            ))}
+          </div>
+          <div className="float-cube tl" aria-hidden />
+          <div className="float-orb bl" aria-hidden />
+          <div className="float-cube br" aria-hidden />
+        </div>
+      </section>
+
+      {/* 6. PROYECTOS DESTACADOS DG */}
+      <section className="dg-projects">
+        <p className="kicker reveal">PROYECTOS DESTACADOS</p>
+        <h2 className="reveal">
+          Diseño <em>Gráfico</em>
+        </h2>
+        <div className="portrait-row reveal">
+          {designProjects.map((p) => (
+            <figure key={p.name}>
+              <div className="rainbow" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={p.img} alt={p.name} />
+              <figcaption>{p.name}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      {/* 7. CASE GGG */}
+      <section className="case-ggg">
+        <div className="case-copy reveal">
+          <h2>Guralnick Gilliland and Garcia</h2>
+          <p className="meta">Social Media / Lawyer</p>
+          <p>
+            Contenido social diseñado para posicionar la firma con claridad,
+            autoridad y una presencia visual consistente en cada canal.
+          </p>
+        </div>
+        <div className="case-visual reveal">
+          <span className="big-mark" aria-hidden>
+            GG
+          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=900&h=700&fit=crop"
+            alt="Equipo legal"
+          />
+        </div>
+      </section>
+
+      {/* 8. SOCIAL STRIP */}
+      <section className="social-strip">
+        <h3 className="reveal">Alzheimer&apos;s Coachella Valley</h3>
+        <div className="strip reveal">
+          {[
+            "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=300&h=420&fit=crop",
+            "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=300&h=420&fit=crop",
+            "stat-white",
+            "stat-yellow",
+            "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=300&h=420&fit=crop",
+            "https://images.unsplash.com/photo-1497366216548-37526070297c?w=300&h=420&fit=crop",
+          ].map((item, i) =>
+            item === "stat-white" ? (
+              <div key={i} className="strip-card white">
+                +100 reaction
+              </div>
+            ) : item === "stat-yellow" ? (
+              <div key={i} className="strip-card yellow">
+                +1k Follow
+              </div>
+            ) : (
+              <div key={i} className="strip-card photo">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={item} alt="" />
+              </div>
+            ),
+          )}
+        </div>
+      </section>
+
+      {/* 9. DESARROLLO WEB */}
+      <section className="web-intro">
+        <div className="web-head reveal">
+          <h2>Desarrollo Web</h2>
+          <div className="rocket" aria-hidden>
+            🚀
+          </div>
+        </div>
+        <p className="reveal">
+          Creamos experiencias digitales modernas, intuitivas y estratégicamente
+          diseñadas para conectar marcas con sus audiencias.
+        </p>
+        <h3 className="reveal">Lo que desarrollamos:</h3>
+        <div className="pills reveal">
+          {webPills.map((p) => (
+            <span key={p}>{p}</span>
+          ))}
+        </div>
+        <div className="portfolio-grid reveal">
+          {portfolioShots.map((src, i) => (
+            <div key={i} className="shot">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={src} alt={`Proyecto web ${i + 1}`} />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 10. DEL CONCEPTO */}
+      <section className="concepto">
+        <div className="concepto-card reveal">
+          <div className="concepto-copy">
+            <h2>Del Concepto a la Experiencia</h2>
+            <p>
+              Transformamos conceptos visuales en experiencias digitales
+              funcionales, optimizadas y coherentes con la identidad de cada
+              cliente.
+            </p>
+          </div>
+          <div className="steps">
+            {[
+              [
+                "Estrategia",
+                "01",
+                "https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=400&h=300&fit=crop",
+              ],
+              [
+                "Diseño",
+                "02",
+                "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=400&h=300&fit=crop",
+              ],
+              [
+                "Desarrollo",
+                "03",
+                "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400&h=300&fit=crop",
+              ],
+              [
+                "Lanzamiento",
+                "04",
+                "https://images.unsplash.com/photo-1517976487492-5750f3195933?w=400&h=300&fit=crop",
+              ],
+            ].map(([t, n, img]) => (
+              <article key={n}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={img} alt="" />
+                <footer>
+                  <span>{t}</span>
+                  <strong>{n}</strong>
+                </footer>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 11. EXPERIENCIAS */}
+      <section className="experiencias">
+        <div className="exp-card reveal">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=700&h=900&fit=crop"
+            alt="Experiencia digital"
+          />
+          <div className="exp-overlay">
+            <h3>Experiencias Digitales que cumplen Objetivos</h3>
+            <p>
+              Cada sitio web se desarrolla considerando tanto su apariencia como
+              su desempeño.
+            </p>
+          </div>
+        </div>
+        <div className="exp-list reveal">
+          {[
+            ["Clara", "Fácil de entender y navegar."],
+            ["Funcional", "Construida para cumplir objetivos reales."],
+            [
+              "Adaptable",
+              "Optimizada para computadoras, tabletas y dispositivos móviles.",
+            ],
+            [
+              "Estratégica",
+              "Construida para apoyar objetivos de posicionamiento, comunicación y conversión.",
+            ],
+          ].map(([t, d]) => (
+            <div key={t}>
+              <h4>{t}</h4>
+              <p>{d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 12. PROCESO WEB */}
+      <section className="proceso-web">
+        <h2 className="reveal">Nuestro Proceso Web</h2>
+        <div className="process-grid six reveal">
+          {webProcess.map((c) => (
+            <article key={c.n} className={`p-card ${c.tone}`}>
+              <span className="num">{c.n}</span>
+              <h4>{c.t}</h4>
+              <p>{c.d}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* 13. FEATURED WEB PROJECTS */}
+      <section className="featured-web">
+        <div className="featured-head">
+          <div>
+            <p className="kicker dark">PROYECTOS DESTACADOS</p>
+            <h2>
+              Desarrollo <em>Web</em>
+            </h2>
+          </div>
+          <div className="online">
+            ONLINE <i />
+          </div>
+        </div>
+
+        {featuredSites.map((site, i) => (
+          <article
+            key={site.title}
+            className={`site-row ${site.invert ? "invert" : ""} ${
+              i === 0 ? "first" : ""
+            } reveal`}
+          >
+            <div className="site-copy">
+              <h3>{site.title}</h3>
+              <p className="meta">{site.meta}</p>
+              <p>{site.desc}</p>
+            </div>
+            <div className="site-mock">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={site.img} alt={site.title} />
+            </div>
+          </article>
+        ))}
+      </section>
+
+      {/* 14. READY FOR LAUNCH */}
+      <section className="ready">
+        <h2 className="reveal">
+          Ready For <span>Launch</span>
+        </h2>
+      </section>
+
+      {/* 15. CURRENTLY IN DEV */}
+      <section className="in-dev">
+        <h2 className="reveal">Currently in Development</h2>
+        <div className="dev-grid reveal">
+          {comingSoon.map((name, i) => (
+            <figure key={name}>
+              {i < 3 || i === 4 ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={portfolioShots[i % portfolioShots.length]}
+                  alt={name}
+                />
+              ) : (
+                <div className="soon">
+                  <span>COMING SOON</span>
+                </div>
+              )}
+              <figcaption>{name}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      {/* 16. SPOTLIGHT */}
+      <section className="spotlight">
+        <div className="spot-copy reveal">
+          <h2>
+            <span>04</span> Spotlight Project
+          </h2>
+          <h3>When Speed Meets Teamwork</h3>
+          <p>
+            Desert Alarm nos retó a entregar un sitio completo en 15 días. El
+            resultado demuestra lo que el equipo puede lograr cuando diseño,
+            desarrollo y estrategia avanzan en paralelo.
+          </p>
+          <p>
+            Una colaboración intensa entre departamentos que priorizó claridad,
+            velocidad y una experiencia lista para conversión desde el día uno.
+          </p>
+        </div>
+        <div className="spot-visual reveal">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="spot-site"
+            src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=900&h=600&fit=crop"
+            alt="Desert Alarm website"
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="spot-person"
+            src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=500&h=700&fit=crop"
+            alt="Desert Alarm"
+          />
+        </div>
+
+        <div className="highlights reveal">
+          <h3>Project Highlights</h3>
+          <div className="hl-grid">
+            {highlights.map((h) => (
+              <div key={h.label} className={`hl ${h.tone}`}>
+                {h.label}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 17. WHY */}
+      <section className="why">
+        <h2 className="reveal">Why This Project Matters</h2>
+        <p className="reveal">
+          Desert Alarm demonstrated what our team is capable of when
+          collaboration and agility come together. It reflects our ability to
+          adapt quickly, maintain quality under tight deadlines, and deliver
+          complete digital solutions through teamwork and shared commitment.
+        </p>
+      </section>
+
+      {/* 18. DETRÁS */}
+      <section className="detras">
+        <div className="grid-lines" aria-hidden />
+        <div className="detras-top reveal">
+          <div>
+            <p className="gold-line">Detrás de cada</p>
+            <h2>Proyecto</h2>
+            <p className="sub">
+              Cada resultado es producto de la colaboración, investigación,
+              revisión y atención a los detalles.
+            </p>
+          </div>
+          <div className="avatars">
+            {team.map((src, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={i}
+                src={src}
+                alt=""
+                style={{
+                  ["--bg" as string]: ["#FFCC00", "#333", "#4a6fa5"][i],
+                }}
+              />
+            ))}
+          </div>
+        </div>
+
+        <div className="values reveal">
+          {[
+            [
+              "Ideas que evolucionan.",
+              "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500&h=700&fit=crop",
+              "white",
+            ],
+            [
+              "Equipos que colaboran.",
+              "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=500&h=700&fit=crop",
+              "white",
+            ],
+            [
+              "Marcas que crecen.",
+              "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=500&h=700&fit=crop",
+              "gold",
+            ],
+          ].map(([t, img, color], i) => (
+            <article key={t as string} style={{ ["--d" as string]: i }}>
+              <h3 className={color as string}>{t as string}</h3>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={img as string} alt="" />
+            </article>
+          ))}
+        </div>
+
+        <div className="meses reveal">
+          <div className="six">
+            6<span className="play" aria-hidden />
+          </div>
+          <div className="meses-text">
+            <span>Meses</span>
+            <span>Completados</span>
+          </div>
+        </div>
+        <div className="progress reveal" aria-hidden>
+          <i />
+        </div>
+      </section>
+
+      {/* 19. FOOTER */}
+      <footer className="footer">
+        <div className="grid-lines" aria-hidden />
+        <div className="footer-top reveal">
+          <h2>Lo que sigue</h2>
+          <p>
+            Más creatividad. Más innovación.
+            <br />
+            Más experiencias digitales. Más resultados.
+          </p>
+        </div>
+
+        <div className="footer-brand reveal">
+          <Logo height={72} />
+        </div>
+        <p className="services reveal">
+          Diseño Gráfico • Desarrollo Web • Producción de Video • Marketing
+          Digital
+        </p>
+        <p className="tagline reveal">
+          Soluciones creativas diseñadas para
+          <br />
+          ayudar a las marcas a destacar.
+        </p>
+
+        <div className="footer-team reveal">
+          <div className="footer-glow" aria-hidden />
+          {[
+            ...team,
+            "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=500&fit=crop",
+            "https://images.unsplash.com/photo-1544005313-94ddf0286db2?w=400&h=500&fit=crop",
+            "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=500&fit=crop",
+            "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=500&fit=crop",
+          ].map((src, i) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={i} src={src} alt="" />
+          ))}
+        </div>
+      </footer>
+
+      <style jsx global>{`
+        :root {
+          --yellow: #ffcc00;
+          --yellow-deep: #c49200;
+          --black: #000000;
+          --ink: #0a0a0a;
+          --cream: #f7f5f0;
+          --muted: rgba(255, 255, 255, 0.72);
+          --r: 24px;
+          --max: 1120px;
+        }
+
+        * {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+        }
+
+        html {
+          scroll-behavior: smooth;
+        }
+
+        body {
+          font-family: var(--font-sans), "Montserrat", system-ui, sans-serif;
+          background: var(--black);
+          color: #fff;
+          overflow-x: hidden;
+          -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+          display: block;
+          max-width: 100%;
+        }
+
+        a {
+          color: inherit;
+          text-decoration: none;
+        }
+
+        .page {
+          width: 100%;
+          overflow-x: hidden;
+        }
+
+        .reveal {
+          opacity: 0;
+          transform: translateY(28px);
+          transition:
+            opacity 0.8s ease,
+            transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.in {
+          opacity: 1;
+          transform: none;
+        }
+
+        /* HERO */
+        .hero {
+          position: relative;
+          min-height: 100vh;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: flex-start;
+          text-align: center;
+          padding: 56px 24px 280px;
+          overflow: hidden;
+          background: #000;
+        }
+        .hero-glow {
+          position: absolute;
+          left: 50%;
+          bottom: -5%;
+          width: 140%;
+          height: 70%;
+          transform: translateX(-50%);
+          background: radial-gradient(
+            ellipse 65% 50% at 50% 85%,
+            rgba(255, 196, 0, 0.55) 0%,
+            rgba(212, 140, 0, 0.32) 25%,
+            rgba(120, 70, 0, 0.14) 48%,
+            transparent 70%
+          );
+          pointer-events: none;
+          animation: pulseGlow 5s ease-in-out infinite;
+          z-index: 0;
+        }
+        .hero-glow-core {
+          width: 90%;
+          height: 45%;
+          bottom: 8%;
+          background: radial-gradient(
+            ellipse at 50% 70%,
+            rgba(255, 220, 80, 0.5) 0%,
+            rgba(255, 180, 0, 0.22) 35%,
+            transparent 68%
+          );
+          filter: blur(8px);
+          animation-delay: -1.5s;
+        }
+        @keyframes pulseGlow {
+          0%,
+          100% {
+            opacity: 0.9;
+          }
+          50% {
+            opacity: 1;
+          }
+        }
+
+        /* Solar system — center below hero so arcs arch UP */
+        .orbit-system {
+          position: absolute;
+          left: 50%;
+          bottom: 8%;
+          width: 0;
+          height: 0;
+          z-index: 1;
+          pointer-events: none;
+        }
+        .orbit {
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          border: 1px solid rgba(255, 204, 0, 0.28);
+          border-radius: 50%;
+          transform: translate(-50%, -50%);
+        }
+        .orbit.o1 {
+          width: 56vw;
+          height: 56vw;
+          min-width: 360px;
+          min-height: 360px;
+        }
+        .orbit.o2 {
+          width: 78vw;
+          height: 78vw;
+          min-width: 520px;
+          min-height: 520px;
+          border-color: rgba(255, 204, 0, 0.22);
+        }
+        .orbit.o3 {
+          width: 102vw;
+          height: 102vw;
+          min-width: 700px;
+          min-height: 700px;
+          border-color: rgba(255, 204, 0, 0.16);
+        }
+        .orbit.o4 {
+          width: 128vw;
+          height: 128vw;
+          min-width: 900px;
+          min-height: 900px;
+          border-color: rgba(255, 204, 0, 0.12);
+        }
+        .orbit.o5 {
+          width: 156vw;
+          height: 156vw;
+          min-width: 1100px;
+          min-height: 1100px;
+          border-color: rgba(255, 204, 0, 0.08);
+        }
+        .orbit-play {
+          position: absolute;
+          left: 0;
+          top: 0;
+          border-radius: 50%;
+          background: var(--yellow);
+          box-shadow: 0 0 18px rgba(255, 204, 0, 0.45);
+          transform: rotate(var(--a)) translate(var(--r))
+            rotate(calc(-1 * var(--a)));
+          margin: 0;
+          animation: orbitFloat 3.6s ease-in-out infinite;
+        }
+        .orbit-play::after {
+          content: "";
+          position: absolute;
+          inset: 28% 26% 28% 34%;
+          background: #111;
+          clip-path: polygon(0 0, 100% 50%, 0 100%);
+        }
+        @keyframes orbitFloat {
+          0%,
+          100% {
+            filter: brightness(1);
+          }
+          50% {
+            filter: brightness(1.15);
+          }
+        }
+        @keyframes floatPlay {
+          0%,
+          100% {
+            transform: translateY(0);
+          }
+          50% {
+            transform: translateY(-8px);
+          }
+        }
+
+        .hero-content {
+          position: relative;
+          z-index: 2;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          width: 100%;
+          max-width: 720px;
+          margin-top: 8px;
+        }
+
+        .image-diseno {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+
+        .brand-lockup {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-bottom: 72px;
+        }
+        .brand-logo {
+          display: block;
+          object-fit: contain;
+          max-width: min(320px, 80vw);
+        }
+
+        .hero h1 {
+          font-size: clamp(2.4rem, 6vw, 4.4rem);
+          font-weight: 800;
+          line-height: 1.08;
+          letter-spacing: -0.03em;
+          max-width: 16ch;
+        }
+        .hero-lead {
+          margin-top: 22px;
+          max-width: 42ch;
+          color: rgba(255, 255, 255, 0.88);
+          font-size: 1.05rem;
+          line-height: 1.55;
+        }
+        .hero-dates {
+          margin-top: 18px;
+          color: var(--yellow);
+          font-weight: 700;
+          letter-spacing: 0.04em;
+        }
+        .btn-gold {
+          margin-top: 36px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 14px 36px;
+          border-radius: 999px;
+          background: linear-gradient(
+            180deg,
+            #ffe566 0%,
+            #ffcc00 45%,
+            #c49200 100%
+          );
+          color: #111;
+          font-weight: 700;
+          box-shadow: 0 10px 30px rgba(255, 204, 0, 0.28);
+          transition:
+            transform 0.25s ease,
+            box-shadow 0.25s ease;
+        }
+        .btn-gold:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 14px 36px rgba(255, 204, 0, 0.4);
+        }
+
+        /* CREANDO + IMPACTO — proportions measured from supplied landing */
+        .creando {
+          position: relative;
+          z-index: 3;
+          margin-top: -220px;
+          padding: 0;
+          background: transparent;
+          isolation: isolate;
+        }
+        .creando-glow {
+          position: absolute;
+          left: 50%;
+          top: -35%;
+          width: min(1100px, 120%);
+          height: 70%;
+          transform: translateX(-50%);
+          background: radial-gradient(
+            ellipse 70% 55% at 50% 55%,
+            rgba(255, 210, 40, 0.55) 0%,
+            rgba(255, 170, 0, 0.28) 32%,
+            rgba(140, 80, 0, 0.1) 55%,
+            transparent 72%
+          );
+          filter: blur(2px);
+          pointer-events: none;
+          z-index: 0;
+        }
+        .creando-panel {
+          position: relative;
+          z-index: 1;
+          width: 100%;
+          max-width: none;
+          margin: 0;
+          background: transparent;
+          padding: clamp(58px, 7vw, 78px) 0 clamp(24px, 3.2vw, 36px);
+          text-align: center;
+          border: none;
+          box-shadow: none;
+        }
+
+        .creando-panel::before {
+          content: "";
+          position: absolute;
+          inset: -32px -38px 0;
+          z-index: -1;
+          background: black;
+          border: 2px solid rgba(255, 204, 0, 0.1);
+          border-bottom: 0;
+          border-radius: 205px 205px 0 0;
+
+          pointer-events: none;
+        }
+
+        .creando-panel > * {
+          position: relative;
+          z-index: 1;
+        }
+        .creando-title {
+          position: relative;
+          display: block;
+          width: min(80vw, 890px);
+          line-height: 0;
+          margin: 0;
+          margin-inline: auto;
+        }
+        .creando-title img {
+          display: block;
+          width: 100%;
+          height: auto;
+        }
+        .creando-copy {
+          margin: clamp(7px, 1vw, 12px) auto 0;
+          width: min(62%, 690px);
+          max-width: none;
+          color: rgba(255, 255, 255, 0.8);
+          line-height: 1.6;
+          font-size: clamp(0.68rem, 1.06vw, 0.82rem);
+        }
+        .creando-copy.muted {
+          margin-top: clamp(14px, 2vw, 22px);
+          font-size: clamp(0.68rem, 1.06vw, 0.82rem);
+          color: rgba(255, 255, 255, 0.75);
+        }
+
+        .impacto {
+          position: relative;
+          z-index: 4;
+          margin-top: max(-82px, -7.4vw);
+          padding: 0;
+          background: #000;
+          isolation: isolate;
+          overflow: hidden;
+        }
+        .impacto-compose {
+          position: relative;
+          width: 100%;
+          max-width: 1440px;
+          aspect-ratio: 900 / 758;
+          margin: 0 auto;
+        }
+        .impacto-pillar {
+          position: absolute;
+          left: 15.67%;
+          top: 12.66%;
+          width: 18.22%;
+          height: 64.25%;
+          z-index: 0;
+        }
+        .yellow-pillar {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            180deg,
+            #ffd006 0%,
+            #f3c400 38%,
+            #4b3b00 100%
+          );
+          border-radius: clamp(12px, 1.7vw, 20px);
+          z-index: 0;
+        }
+        .peak-bg {
+          position: absolute;
+          display: block;
+          width: min(100%, 1440px);
+          height: 60%;
+          left: 5%;
+          bottom: 0;
+          object-fit: contain;
+          z-index: 5;
+          pointer-events: none;
+        }
+
+        @media (min-width: 2400px) and (max-width: 2500px) {
+          .peak-bg {
+            height: 60%;
+            left: 2%;
+          }
+        }
+
+        @media (min-width: 2300px) and (max-width: 2400px) {
+          .impacto-pillar {
+            left: 15%;
+          }
+
+          .peak-bg {
+            height: 60%;
+            left: 0;
+          }
+        }
+
+        @media (min-width: 2200px) and (max-width: 2300px) {
+          .impacto-pillar {
+            left: 14%;
+          }
+
+          .peak-bg {
+            height: 60%;
+            left: -3%;
+          }
+        }
+
+        @media (min-width: 2100px) and (max-width: 2200px) {
+          .impacto-pillar {
+            left: 12%;
+          }
+
+          .peak-bg {
+            height: 60%;
+            left: -7%;
+          }
+        }
+
+        @media (min-width: 2000px) and (max-width: 2100px) {
+          .impacto-pillar {
+            left: 12%;
+          }
+
+          .peak-bg {
+            height: 60%;
+            left: -10%;
+          }
+        }
+
+        @media (min-width: 1900px) and (max-width: 2000px) {
+          .impacto-pillar {
+            left: 13%;
+          }
+
+          .peak-bg {
+            height: 60%;
+            left: -12%;
+          }
+        }
+
+        @media (min-width: 1800px) and (max-width: 1900px) {
+          .impacto-pillar {
+            left: 14%;
+          }
+
+          .peak-bg {
+            height: 60%;
+            left: -15%;
+          }
+        }
+
+        @media (min-width: 1700px) and (max-width: 1800px) {
+          .impacto-pillar {
+            left: 13%;
+          }
+
+          .peak-bg {
+            height: 60%;
+            left: -19%;
+          }
+        }
+
+        @media (min-width: 1600px) and (max-width: 1700px) {
+          .impacto-pillar {
+            left: 14%;
+          }
+
+          .peak-bg {
+            height: 60%;
+            left: -22%;
+          }
+        }
+
+        @media (min-width: 1500px) and (max-width: 1600px) {
+          .impacto-pillar {
+            left: 15%;
+          }
+
+          .peak-bg {
+            height: 60%;
+            left: -26%;
+          }
+        }
+
+        @media (min-width: 1400px) and (max-width: 1500px) {
+          .impacto-pillar {
+            left: 15%;
+          }
+
+          .peak-bg {
+            height: 60%;
+            left: -30%;
+          }
+        }
+
+        .impacto-main {
+          position: absolute;
+          inset: 0;
+          z-index: 3;
+        }
+        .team-row {
+          position: absolute;
+          left: 35.78%;
+          top: 11%;
+          width: 46.45%;
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 1.35vw;
+          align-items: start;
+          margin: 0;
+        }
+        .team-card {
+          margin: 0;
+          background: var(--yellow);
+          border-radius: clamp(10px, 1.45vw, 17px);
+          overflow: hidden;
+          aspect-ratio: 162 / 182;
+        }
+        .team-card.team-1 {
+          margin-top: 0;
+        }
+        .team-card.team-2 {
+          margin-top: min(2vw, 22px);
+        }
+        .team-card.team-3 {
+          margin-top: 0;
+        }
+        .team-card img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: top center;
+          display: block;
+        }
+        .stats {
+          position: absolute;
+          left: 41%;
+          top: 45.4%;
+          width: 46.1%;
+          z-index: 2;
+          margin: 0;
+          padding: 0;
+        }
+        .stats h2 {
+          font-size: clamp(1.55rem, 3.25vw, 2.52rem);
+          font-weight: 800;
+          line-height: 0.93;
+          margin: 0 0 5.3vw;
+          letter-spacing: -0.055em;
+        }
+        .stats h2 span {
+          color: var(--yellow);
+        }
+        .stats-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 0.9vw 1.2vw;
+          width: 100%;
+          margin-left: 40px;
+        }
+        .stat-card {
+          display: flex;
+          gap: 0.65vw;
+          align-items: center;
+          border: 1px solid rgba(255, 255, 255, 0.22);
+          border-radius: clamp(8px, 1.15vw, 13px);
+          padding: 0.55vw;
+          background: #000;
+          min-height: 0;
+          aspect-ratio: 204 / 63;
+        }
+        .stat-card:last-child {
+          grid-column: 2;
+        }
+        .stat-ico {
+          width: 25%;
+          height: auto;
+          border-radius: 0;
+          flex-shrink: 0;
+          object-fit: cover;
+          display: block;
+        }
+        .stat-card strong {
+          display: block;
+          color: #ffe302;
+          font-size: clamp(1.25rem, 3.4vw, 2.6rem);
+          font-weight: 500;
+          line-height: 1;
+          letter-spacing: -0.02em;
+        }
+        .stat-card span {
+          display: block;
+          margin-top: 3px;
+          font-size: clamp(0.48rem, 1.05vw, 0.78rem);
+          color: rgba(255, 255, 255, 0.88);
+          line-height: 1.2;
+        }
+
+        /* DG INTRO */
+        .dg-intro {
+          text-align: center;
+          padding: 80px 24px 0;
+          position: relative;
+        }
+        .badge-03 {
+          display: inline-grid;
+          place-items: center;
+          width: 42px;
+          height: 42px;
+          border-radius: 50%;
+          background: var(--yellow);
+          color: #111;
+          font-weight: 800;
+          margin-bottom: 18px;
+        }
+        .dg-intro h2 {
+          font-size: clamp(3rem, 8vw, 5.5rem);
+          font-weight: 900;
+          line-height: 0.95;
+          letter-spacing: -0.04em;
+        }
+        .dg-intro h2 .gold {
+          color: var(--yellow);
+        }
+        .dg-intro > p {
+          margin: 18px auto 40px;
+          max-width: 48ch;
+          color: var(--muted);
+          line-height: 1.6;
+        }
+        .device-collage {
+          position: relative;
+          max-width: 920px;
+          margin: 0 auto;
+        }
+        .collage-glow {
+          position: absolute;
+          inset: 20% 15%;
+          background: radial-gradient(
+            circle,
+            rgba(255, 204, 0, 0.28),
+            transparent 70%
+          );
+          filter: blur(10px);
+        }
+        .device {
+          position: absolute;
+          border-radius: 18px;
+          overflow: hidden;
+          border: 3px solid #222;
+          box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+          background: #111;
+        }
+        .device img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+        .d-0 {
+          width: 160px;
+          height: 220px;
+          left: 8%;
+          top: 40px;
+          transform: rotate(-8deg);
+        }
+        .d-1 {
+          width: 200px;
+          height: 140px;
+          left: 28%;
+          top: 20px;
+          transform: rotate(4deg);
+        }
+        .d-2 {
+          width: 120px;
+          height: 210px;
+          left: 48%;
+          top: 10px;
+        }
+        .d-3 {
+          width: 210px;
+          height: 150px;
+          right: 16%;
+          top: 50px;
+          transform: rotate(-3deg);
+        }
+        .d-4 {
+          width: 140px;
+          height: 190px;
+          right: 4%;
+          top: 90px;
+          transform: rotate(7deg);
+        }
+
+        /* PROPÓSITO */
+        .proposito {
+          position: relative;
+          background: var(--yellow);
+          color: #111;
+          padding: 100px 24px 80px;
+          text-align: center;
+          overflow: hidden;
+        }
+
+        .dg-intro::after {
+          content: "";
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: -70px;
+          height: 140px;
+          background: #000;
+          border-radius: 0 0 90px 90px;
+          z-index: 2;
+          pointer-events: none;
+        }
+
+        .pill-label {
+          display: inline-block;
+          background: #111;
+          color: var(--yellow);
+          padding: 10px 22px;
+          border-radius: 999px;
+          font-weight: 700;
+          font-size: 0.92rem;
+          position: relative;
+          z-index: 1;
+        }
+        .service-line {
+          list-style: none;
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 8px 0;
+          margin: 22px auto 48px;
+          max-width: 1440px;
+          font-weight: 700;
+          font-size: 0.92rem;
+        }
+        .service-line li {
+          padding: 0 14px;
+          border-right: 1px solid #111;
+        }
+        .service-line li:last-child {
+          border-right: 0;
+        }
+        .proposito > h2 {
+          display: grid;
+          justify-items: center;
+          gap: 4px;
+          margin-bottom: 28px;
+        }
+        .proposito .white {
+          color: #fff;
+          font-size: clamp(3rem, 9vw, 5.5rem);
+          font-weight: 900;
+          letter-spacing: -0.04em;
+          line-height: 0.95;
+          text-shadow: 0 2px 0 rgba(0, 0, 0, 0.08);
+        }
+        .proposito .script {
+          font-family: var(--font-script);
+          font-size: clamp(2rem, 5vw, 3rem);
+          font-weight: 600;
+        }
+        .proposito .serif {
+          position: relative;
+          font-family: var(--font-serif);
+          font-style: italic;
+          font-size: clamp(3rem, 9vw, 5.2rem);
+          font-weight: 700;
+          letter-spacing: -0.03em;
+        }
+        .pen {
+          position: absolute;
+          width: 48px;
+          height: 48px;
+          right: -56px;
+          top: 18%;
+        }
+        .q-row {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 24px;
+          max-width: 820px;
+          margin: 0 auto 18px;
+          font-weight: 800;
+          text-align: left;
+        }
+        .proposito-body {
+          max-width: 58ch;
+          margin: 0 auto 48px;
+          line-height: 1.6;
+        }
+        .claro-wrap {
+          position: relative;
+          margin: 20px auto 60px;
+          max-width: 1000px;
+        }
+        .claro {
+          font-size: clamp(2.8rem, 10vw, 6.5rem);
+          font-weight: 900;
+          letter-spacing: -0.05em;
+          white-space: nowrap;
+          overflow: hidden;
+        }
+        .claro span {
+          background: linear-gradient(90deg, #111 30%, rgba(17, 17, 17, 0));
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+        }
+        .orb {
+          position: absolute;
+          right: 4%;
+          bottom: -30px;
+          width: 160px;
+          height: 160px;
+          border-radius: 50%;
+          background: radial-gradient(
+            circle at 30% 30%,
+            #fff6b0,
+            #ffcc00 45%,
+            #b8860b
+          );
+          box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+          animation: floatPlay 4s ease-in-out infinite;
+        }
+        .cube {
+          position: absolute;
+          left: 2%;
+          bottom: -10px;
+          width: 70px;
+          height: 70px;
+          background: linear-gradient(145deg, #333, #111);
+          transform: rotate(18deg);
+          border-radius: 10px;
+        }
+
+        .glass {
+          position: relative;
+          max-width: 980px;
+          margin: 0 auto;
+          padding: 40px 28px;
+          border-radius: 32px;
+          background: rgba(255, 255, 255, 0.45);
+          backdrop-filter: blur(18px);
+          border: 1px solid rgba(255, 255, 255, 0.55);
+          box-shadow: 0 30px 80px rgba(0, 0, 0, 0.08);
+        }
+        .glass h3 {
+          font-size: 1.6rem;
+          margin-bottom: 24px;
+        }
+        .process-grid {
+          display: grid;
+          gap: 14px;
+        }
+        .process-grid.five {
+          grid-template-columns: repeat(6, 1fr);
+        }
+        .process-grid.five .p-card:nth-child(1) {
+          grid-column: 1 / 3;
+        }
+        .process-grid.five .p-card:nth-child(2) {
+          grid-column: 3 / 5;
+        }
+        .process-grid.five .p-card:nth-child(3) {
+          grid-column: 5 / 7;
+        }
+        .process-grid.five .p-card:nth-child(4) {
+          grid-column: 2 / 4;
+        }
+        .process-grid.five .p-card:nth-child(5) {
+          grid-column: 4 / 6;
+        }
+        .process-grid.six {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .p-card {
+          position: relative;
+          text-align: left;
+          border-radius: 22px;
+          padding: 22px 20px 24px;
+          min-height: 150px;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+        }
+        .p-card .num {
+          position: absolute;
+          top: 14px;
+          right: 16px;
+          font-size: 1.6rem;
+          font-weight: 900;
+        }
+        .p-card h4 {
+          font-size: 1.15rem;
+          margin-bottom: 8px;
+        }
+        .p-card p {
+          font-size: 0.9rem;
+          line-height: 1.45;
+          opacity: 0.85;
+        }
+        .p-card.white {
+          background: #fff;
+          color: #111;
+        }
+        .p-card.white .num {
+          color: var(--yellow);
+        }
+        .p-card.yellow {
+          background: var(--yellow);
+          color: #111;
+        }
+        .p-card.yellow .num {
+          color: #111;
+        }
+        .p-card.black {
+          background: #111;
+          color: #fff;
+        }
+        .p-card.black .num {
+          color: var(--yellow);
+        }
+        .float-cube,
+        .float-orb {
+          position: absolute;
+          pointer-events: none;
+        }
+        .float-cube {
+          width: 54px;
+          height: 54px;
+          background: linear-gradient(145deg, #333, #111);
+          border-radius: 8px;
+          transform: rotate(16deg);
+        }
+        .float-cube.tl {
+          top: -18px;
+          left: -12px;
+        }
+        .float-cube.br {
+          right: -8px;
+          bottom: -18px;
+          background: linear-gradient(145deg, #eee, #bbb);
+        }
+        .float-orb {
+          width: 70px;
+          height: 70px;
+          border-radius: 50%;
+          background: radial-gradient(
+            circle at 30% 30%,
+            #fff6b0,
+            #ffcc00 50%,
+            #b8860b
+          );
+          left: -20px;
+          bottom: -24px;
+        }
+
+        /* DG PROJECTS */
+        .dg-projects {
+          background: var(--cream);
+          color: #111;
+          padding: 90px 24px 70px;
+          text-align: center;
+        }
+        .kicker {
+          letter-spacing: 0.22em;
+          font-size: 0.75rem;
+          font-weight: 700;
+          margin-bottom: 10px;
+        }
+        .kicker.dark {
+          color: #111;
+        }
+        .dg-projects h2 {
+          font-family: var(--font-serif);
+          font-size: clamp(2.4rem, 5vw, 3.6rem);
+          margin-bottom: 36px;
+        }
+        .dg-projects h2 em {
+          font-style: italic;
+          font-weight: 400;
+        }
+        .portrait-row {
+          max-width: var(--max);
+          margin: 0 auto;
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 16px;
+        }
+        .portrait-row figure {
+          position: relative;
+          border-radius: 22px;
+          overflow: hidden;
+          background: #111;
+          aspect-ratio: 3/4;
+        }
+        .portrait-row .rainbow {
+          position: absolute;
+          width: 120%;
+          height: 55%;
+          left: -10%;
+          top: 8%;
+          border-radius: 50%;
+          background: conic-gradient(
+            from 180deg,
+            #ff6b6b,
+            #feca57,
+            #48dbfb,
+            #ff9ff3,
+            #1dd1a1,
+            #ff6b6b
+          );
+          filter: blur(2px);
+          opacity: 0.9;
+        }
+        .portrait-row img {
+          position: relative;
+          width: 100%;
+          height: 78%;
+          object-fit: cover;
+          object-position: top;
+        }
+        .portrait-row figcaption {
+          position: absolute;
+          inset: auto 0 0;
+          height: 22%;
+          display: grid;
+          place-items: center;
+          padding: 8px;
+          background: #111;
+          color: #fff;
+          font-size: 0.78rem;
+          font-weight: 600;
+          text-align: center;
+        }
+
+        /* CASE GGG */
+        .case-ggg {
+          background: var(--yellow);
+          color: #111;
+          display: grid;
+          grid-template-columns: 1fr 1.1fr;
+          gap: 32px;
+          align-items: center;
+          padding: 70px 6vw;
+          position: relative;
+          overflow: hidden;
+        }
+        .case-copy h2 {
+          font-size: clamp(1.6rem, 3vw, 2.4rem);
+          font-weight: 800;
+          margin-bottom: 8px;
+        }
+        .case-copy .meta {
+          font-weight: 500;
+          margin-bottom: 16px;
+        }
+        .case-copy p:last-child {
+          max-width: 42ch;
+          line-height: 1.55;
+        }
+        .case-visual {
+          position: relative;
+          min-height: 360px;
+          display: grid;
+          place-items: end center;
+        }
+        .big-mark {
+          position: absolute;
+          right: 0;
+          top: 10%;
+          font-size: clamp(8rem, 22vw, 16rem);
+          font-weight: 900;
+          line-height: 0.8;
+          color: #111;
+          opacity: 0.92;
+          letter-spacing: -0.08em;
+          user-select: none;
+        }
+        .case-visual img {
+          position: relative;
+          width: min(520px, 100%);
+          border-radius: 20px 20px 0 0;
+          mask-image: linear-gradient(to bottom, #000 70%, transparent);
+        }
+
+        /* SOCIAL STRIP */
+        .social-strip {
+          background: var(--yellow);
+          color: #111;
+          padding: 20px 24px 70px;
+        }
+        .social-strip h3 {
+          max-width: var(--max);
+          margin: 0 auto 18px;
+          font-size: 1.3rem;
+        }
+        .strip {
+          max-width: var(--max);
+          margin: 0 auto;
+          display: flex;
+          gap: 12px;
+          overflow-x: auto;
+          padding-bottom: 8px;
+        }
+        .strip-card {
+          flex: 0 0 160px;
+          height: 220px;
+          border-radius: 18px;
+          overflow: hidden;
+          display: grid;
+          place-items: center;
+          font-weight: 800;
+          font-size: 1.2rem;
+          box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        }
+        .strip-card.white {
+          background: #fff;
+        }
+        .strip-card.yellow {
+          background: #ffe566;
+        }
+        .strip-card.photo img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+
+        /* WEB INTRO */
+        .web-intro {
+          background: var(--yellow);
+          color: #111;
+          text-align: center;
+          padding: 40px 24px 80px;
+        }
+        .web-head {
+          display: inline-flex;
+          align-items: center;
+          gap: 14px;
+        }
+        .web-intro h2 {
+          font-size: clamp(2.4rem, 6vw, 4rem);
+          font-weight: 900;
+        }
+        .rocket {
+          font-size: 2.4rem;
+          animation: floatPlay 2.8s ease-in-out infinite;
+        }
+        .web-intro > p {
+          max-width: 52ch;
+          margin: 16px auto 28px;
+          line-height: 1.55;
+        }
+        .web-intro h3 {
+          margin-bottom: 16px;
+        }
+        .pills {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 10px;
+          max-width: 920px;
+          margin: 0 auto 40px;
+        }
+        .pills span {
+          background: #fff;
+          border-radius: 999px;
+          padding: 10px 18px;
+          font-weight: 600;
+          font-size: 0.92rem;
+          box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+        }
+        .portfolio-grid {
+          max-width: var(--max);
+          margin: 0 auto;
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 14px;
+        }
+        .shot {
+          border-radius: 22px;
+          overflow: hidden;
+          aspect-ratio: 4/3;
+          box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
+          background: #111;
+        }
+        .shot img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+
+        /* CONCEPTO */
+        .concepto {
+          background: var(--yellow);
+          padding: 20px 24px 70px;
+        }
+        .concepto-card {
+          max-width: var(--max);
+          margin: 0 auto;
+          border-radius: 36px;
+          padding: 36px;
+          display: grid;
+          grid-template-columns: 1fr 1.4fr;
+          gap: 28px;
+          align-items: center;
+          background: radial-gradient(
+            circle at 30% 50%,
+            #ffe566 0%,
+            #e0a800 45%,
+            #8a6500 100%
+          );
+          color: #111;
+          box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+        }
+        .concepto-copy h2 {
+          font-size: clamp(1.6rem, 3vw, 2.2rem);
+          margin-bottom: 12px;
+        }
+        .concepto-copy p {
+          line-height: 1.55;
+          max-width: 34ch;
+        }
+        .steps {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 10px;
+        }
+        .steps article {
+          border-radius: 16px;
+          overflow: hidden;
+          background: #111;
+          color: #fff;
+        }
+        .steps img {
+          width: 100%;
+          aspect-ratio: 1;
+          object-fit: cover;
+        }
+        .steps footer {
+          padding: 10px;
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+        }
+        .steps span {
+          color: var(--yellow);
+          font-size: 0.78rem;
+          font-weight: 700;
+        }
+        .steps strong {
+          font-size: 1.4rem;
+        }
+
+        /* EXPERIENCIAS */
+        .experiencias {
+          background: var(--cream);
+          color: #111;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 40px;
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 80px 24px;
+          align-items: center;
+        }
+        .exp-card {
+          position: relative;
+          border-radius: 32px;
+          overflow: hidden;
+          min-height: 460px;
+          background: linear-gradient(180deg, #ffe566, #b8860b);
+        }
+        .exp-card > img {
+          width: 100%;
+          height: 62%;
+          object-fit: cover;
+        }
+        .exp-overlay {
+          position: absolute;
+          inset: auto 0 0;
+          padding: 28px;
+          color: #fff;
+          background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+        }
+        .exp-overlay h3 {
+          font-size: 1.5rem;
+          margin-bottom: 8px;
+        }
+        .exp-list {
+          display: grid;
+          gap: 28px;
+        }
+        .exp-list h4 {
+          font-size: 1.35rem;
+          margin-bottom: 4px;
+        }
+        .exp-list p {
+          opacity: 0.8;
+        }
+
+        /* PROCESO WEB */
+        .proceso-web {
+          background: var(--cream);
+          color: #111;
+          padding: 40px 24px 90px;
+          text-align: center;
+        }
+        .proceso-web h2 {
+          font-size: clamp(1.8rem, 4vw, 2.6rem);
+          margin-bottom: 28px;
+        }
+        .proceso-web .process-grid {
+          max-width: var(--max);
+          margin: 0 auto;
+        }
+
+        /* FEATURED WEB */
+        .featured-web {
+          background: linear-gradient(90deg, var(--yellow) 58%, #0a0a0a 58%);
+          color: #111;
+        }
+        .featured-head {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 70px 24px 20px;
+          display: flex;
+          justify-content: space-between;
+          align-items: start;
+        }
+        .featured-head h2 {
+          font-size: clamp(2rem, 5vw, 3.4rem);
+          font-weight: 900;
+        }
+        .featured-head em {
+          font-family: var(--font-serif);
+          font-style: italic;
+          font-weight: 600;
+        }
+        .online {
+          color: #fff;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          padding-top: 12px;
+        }
+        .online i {
+          width: 10px;
+          height: 10px;
+          border-radius: 50%;
+          background: #39ff14;
+          box-shadow: 0 0 12px #39ff14;
+        }
+        .site-row {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 40px 24px;
+          display: grid;
+          grid-template-columns: 1fr 1.1fr;
+          gap: 36px;
+          align-items: center;
+        }
+        .site-row.invert {
+          background: #0a0a0a;
+          color: #fff;
+          max-width: none;
+          width: 100%;
+          padding-left: max(24px, calc((100% - 1200px) / 2 + 24px));
+          padding-right: max(24px, calc((100% - 1200px) / 2 + 24px));
+          grid-template-columns: 1.1fr 1fr;
+        }
+        .site-row.invert .site-copy {
+          order: 2;
+        }
+        .site-row.invert .site-mock {
+          order: 1;
+        }
+        .site-row h3 {
+          font-size: clamp(1.5rem, 3vw, 2.2rem);
+          margin-bottom: 6px;
+        }
+        .site-row .meta {
+          color: inherit;
+          opacity: 0.75;
+          margin-bottom: 12px;
+        }
+        .site-row.invert .meta {
+          color: var(--yellow);
+          opacity: 1;
+          font-weight: 700;
+        }
+        .site-row p:last-child {
+          line-height: 1.55;
+          max-width: 42ch;
+        }
+        .site-mock {
+          border-radius: 22px;
+          overflow: hidden;
+          box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+          background: #fff;
+          aspect-ratio: 16/10;
+        }
+        .site-mock img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+
+        /* READY / IN DEV */
+        .ready {
+          background: #000;
+          text-align: center;
+          padding: 90px 24px 30px;
+        }
+        .ready h2 {
+          font-size: clamp(2.4rem, 6vw, 4rem);
+          font-weight: 900;
+        }
+        .ready span {
+          color: var(--yellow);
+        }
+        .in-dev {
+          background: #000;
+          padding: 40px 24px 80px;
+        }
+        .in-dev h2 {
+          max-width: var(--max);
+          margin: 0 auto 28px;
+          font-size: clamp(1.6rem, 3vw, 2.2rem);
+        }
+        .dev-grid {
+          max-width: var(--max);
+          margin: 0 auto;
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 14px;
+        }
+        .dev-grid figure {
+          border-radius: 18px;
+          overflow: hidden;
+        }
+        .dev-grid img,
+        .dev-grid .soon {
+          width: 100%;
+          aspect-ratio: 16/11;
+          object-fit: cover;
+          background: #111;
+        }
+        .soon {
+          display: grid;
+          place-items: center;
+          background:
+            radial-gradient(circle at 30% 40%, #0ff3, transparent 50%), #0a0a0a;
+          color: #fff;
+          font-weight: 800;
+          letter-spacing: 0.08em;
+        }
+        .dev-grid figcaption {
+          margin-top: 8px;
+          font-size: 0.85rem;
+          color: rgba(255, 255, 255, 0.75);
+        }
+
+        /* SPOTLIGHT */
+        .spotlight {
+          background: var(--yellow);
+          color: #111;
+          padding: 80px 24px;
+          display: grid;
+          grid-template-columns: 1fr 1.1fr;
+          gap: 40px;
+          align-items: center;
+        }
+        .spot-copy h2 {
+          font-size: clamp(1.6rem, 3vw, 2.2rem);
+          margin-bottom: 8px;
+        }
+        .spot-copy h2 span {
+          font-size: 1.2em;
+        }
+        .spot-copy h3 {
+          font-size: 1.4rem;
+          margin-bottom: 16px;
+        }
+        .spot-copy p {
+          line-height: 1.55;
+          margin-bottom: 12px;
+          max-width: 46ch;
+        }
+        .spot-visual {
+          position: relative;
+          min-height: 420px;
+        }
+        .spot-site {
+          width: 85%;
+          border-radius: 18px;
+          box-shadow: 0 24px 50px rgba(0, 0, 0, 0.25);
+        }
+        .spot-person {
+          position: absolute;
+          right: 0;
+          bottom: 0;
+          width: 48%;
+          border-radius: 18px;
+          mask-image: linear-gradient(to top, transparent 0%, #000 18%);
+        }
+        .highlights {
+          grid-column: 1 / -1;
+          background: #fff;
+          border-radius: 28px;
+          padding: 28px;
+          margin-top: 10px;
+        }
+        .highlights h3 {
+          margin-bottom: 16px;
+        }
+        .hl-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 12px;
+        }
+        .hl {
+          border-radius: 18px;
+          padding: 22px;
+          font-weight: 700;
+          min-height: 90px;
+          display: grid;
+          place-items: center;
+          text-align: center;
+        }
+        .hl.gray {
+          background: #e8e8e8;
+        }
+        .hl.black {
+          background: #111;
+          color: #fff;
+        }
+        .hl.yellow {
+          background: var(--yellow);
+        }
+        .hl.gradient {
+          background: linear-gradient(135deg, #7b5cff, #19c6c6);
+          color: #fff;
+        }
+
+        /* WHY */
+        .why {
+          background: var(--yellow);
+          color: #111;
+          text-align: center;
+          padding: 90px 24px 100px;
+        }
+        .why h2 {
+          font-size: clamp(1.8rem, 4vw, 2.8rem);
+          margin-bottom: 18px;
+        }
+        .why p {
+          max-width: 62ch;
+          margin: 0 auto;
+          line-height: 1.6;
+        }
+
+        /* DETRAS */
+        .detras {
+          position: relative;
+          background: #000;
+          padding: 90px 24px 80px;
+          overflow: hidden;
+        }
+        .grid-lines {
+          position: absolute;
+          inset: 0;
+          background: repeating-linear-gradient(
+            90deg,
+            transparent 0,
+            transparent calc(8.333% - 1px),
+            rgba(255, 255, 255, 0.05) calc(8.333% - 1px),
+            rgba(255, 255, 255, 0.05) 8.333%
+          );
+          pointer-events: none;
+        }
+        .detras-top {
+          position: relative;
+          max-width: var(--max);
+          margin: 0 auto 60px;
+          display: flex;
+          justify-content: space-between;
+          gap: 32px;
+          align-items: center;
+        }
+        .gold-line {
+          color: var(--yellow);
+          font-weight: 700;
+          font-size: 1.2rem;
+        }
+        .detras-top h2 {
+          font-size: clamp(2.8rem, 7vw, 5rem);
+          font-weight: 900;
+          letter-spacing: -0.04em;
+        }
+        .detras-top .sub {
+          margin-top: 12px;
+          max-width: 36ch;
+          color: var(--muted);
+          line-height: 1.5;
+        }
+        .avatars {
+          display: flex;
+        }
+        .avatars img {
+          width: 92px;
+          height: 92px;
+          border-radius: 50%;
+          object-fit: cover;
+          border: 4px solid var(--bg, #333);
+          margin-left: -18px;
+          background: var(--bg, #333);
+        }
+        .avatars img:first-child {
+          margin-left: 0;
+        }
+        .values {
+          position: relative;
+          max-width: var(--max);
+          margin: 0 auto;
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 22px;
+          align-items: start;
+        }
+        .values article {
+          transform: translateY(calc(var(--d) * 48px));
+        }
+        .values h3 {
+          font-size: 1.35rem;
+          margin-bottom: 14px;
+          font-weight: 800;
+        }
+        .values h3.gold {
+          color: var(--yellow);
+        }
+        .values img {
+          width: 100%;
+          aspect-ratio: 3/4;
+          object-fit: cover;
+          border-radius: 28px;
+        }
+        .meses {
+          position: relative;
+          max-width: var(--max);
+          margin: 100px auto 28px;
+          display: flex;
+          align-items: center;
+          gap: 18px;
+        }
+        .six {
+          position: relative;
+          font-size: clamp(6rem, 16vw, 10rem);
+          font-weight: 900;
+          color: var(--yellow);
+          line-height: 0.85;
+        }
+        .six .play {
+          position: absolute;
+          width: 28px;
+          height: 28px;
+          border-radius: 50%;
+          background: #111;
+          left: 42%;
+          top: 48%;
+          transform: translate(-50%, -50%);
+        }
+        .six .play::after {
+          content: "";
+          position: absolute;
+          inset: 8px 7px 8px 10px;
+          background: #fff;
+          clip-path: polygon(0 0, 100% 50%, 0 100%);
+        }
+        .meses-text {
+          display: flex;
+          flex-direction: column;
+          font-size: clamp(1.8rem, 4vw, 3rem);
+          font-weight: 800;
+          line-height: 1.05;
+        }
+        .progress {
+          position: relative;
+          max-width: var(--max);
+          margin: 0 auto;
+          height: 28px;
+          border-radius: 999px;
+          background: #fff;
+          overflow: hidden;
+        }
+        .progress i {
+          display: block;
+          width: 58%;
+          height: 100%;
+          border-radius: 999px;
+          background: linear-gradient(90deg, #8a6500, #ffcc00);
+        }
+
+        /* FOOTER */
+        .footer {
+          position: relative;
+          background: #000;
+          padding: 90px 24px 0;
+          text-align: center;
+          overflow: hidden;
+        }
+        .footer-top {
+          position: relative;
+          max-width: var(--max);
+          margin: 0 auto 70px;
+          display: flex;
+          justify-content: space-between;
+          text-align: left;
+          gap: 24px;
+        }
+        .footer-top h2 {
+          color: var(--yellow);
+          font-size: clamp(2rem, 5vw, 3.2rem);
+          font-weight: 900;
+        }
+        .footer-top p {
+          color: #fff;
+          line-height: 1.5;
+          text-align: right;
+        }
+        .footer-brand {
+          position: relative;
+          display: flex;
+          justify-content: center;
+          margin-bottom: 18px;
+        }
+        .footer-brand .brand-logo {
+          max-width: min(420px, 88vw);
+        }
+        .services {
+          position: relative;
+          color: rgba(255, 255, 255, 0.8);
+          font-size: 0.92rem;
+          margin-bottom: 28px;
+        }
+        .tagline {
+          position: relative;
+          font-size: 1.15rem;
+          line-height: 1.5;
+          margin-bottom: 50px;
+        }
+        .footer-team {
+          position: relative;
+          display: flex;
+          justify-content: center;
+          align-items: end;
+          gap: 4px;
+          max-width: 980px;
+          margin: 0 auto;
+        }
+        .footer-glow {
+          position: absolute;
+          left: 50%;
+          bottom: 0;
+          width: 90%;
+          height: 70%;
+          transform: translateX(-50%);
+          background: radial-gradient(
+            ellipse at center,
+            rgba(255, 204, 0, 0.35),
+            transparent 70%
+          );
+          pointer-events: none;
+        }
+        .footer-team img {
+          position: relative;
+          width: clamp(72px, 12vw, 120px);
+          height: clamp(160px, 28vw, 260px);
+          object-fit: cover;
+          object-position: top;
+          border-radius: 16px 16px 0 0;
+          mask-image: linear-gradient(to top, transparent 0%, #000 18%);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1439.98px) {
+          .impacto {
+            padding: clamp(52px, 7vw, 88px) clamp(22px, 5vw, 64px)
+              clamp(72px, 9vw, 112px);
+          }
+          .impacto-compose {
+            display: grid;
+            width: 100%;
+            max-width: 1120px;
+            aspect-ratio: auto;
+            margin-inline: auto;
+          }
+          .impacto-pillar,
+          .peak-bg {
+            display: none;
+          }
+          .impacto-main {
+            position: static;
+            display: grid;
+            width: min(100%, 880px);
+            margin-inline: auto;
+            gap: clamp(48px, 7vw, 82px);
+          }
+          .team-row {
+            position: static;
+            width: min(100%, 720px);
+            margin-inline: auto;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(12px, 2vw, 24px);
+          }
+          .stats {
+            position: static;
+            width: min(100%, 760px);
+            margin-inline: auto;
+          }
+          .stats h2 {
+            margin-bottom: clamp(26px, 4vw, 44px);
+          }
+          .stats-grid {
+            gap: clamp(10px, 1.5vw, 16px);
+          }
+        }
+
+        @media (max-width: 960px) {
+          .case-ggg,
+          .experiencias,
+          .spotlight,
+          .concepto-card,
+          .site-row,
+          .site-row.invert,
+          .detras-top,
+          .footer-top {
+            grid-template-columns: 1fr;
+            display: grid;
+          }
+          .site-row.invert .site-copy,
+          .site-row.invert .site-mock {
+            order: initial;
+          }
+          .featured-web {
+            background: #0a0a0a;
+          }
+          .featured-head {
+            color: #fff;
+          }
+          .featured-head .kicker.dark {
+            color: var(--yellow);
+          }
+          .site-row.first,
+          .site-row:not(.invert) {
+            background: var(--yellow);
+            color: #111;
+          }
+          .portrait-row,
+          .portfolio-grid,
+          .dev-grid,
+          .steps,
+          .hl-grid,
+          .values {
+            grid-template-columns: repeat(2, 1fr);
+          }
+          .values article {
+            transform: none;
+          }
+          .process-grid.five,
+          .process-grid.six {
+            grid-template-columns: 1fr 1fr;
+          }
+          .process-grid.five .p-card {
+            grid-column: auto !important;
+          }
+          .q-row {
+            grid-template-columns: 1fr;
+            text-align: center;
+          }
+          .device-collage {
+            height: 260px;
+          }
+          .footer-top {
+            flex-direction: column;
+            text-align: center;
+          }
+          .footer-top p {
+            text-align: center;
+          }
+        }
+
+        @media (max-width: 640px) {
+          .team-row,
+          .portrait-row,
+          .portfolio-grid,
+          .dev-grid,
+          .steps,
+          .hl-grid,
+          .stats-grid,
+          .process-grid.five,
+          .process-grid.six,
+          .values {
+            grid-template-columns: 1fr;
+          }
+          .stat-card:last-child {
+            grid-column: auto;
+          }
+          .service-line li {
+            border-right: 0;
+            width: 100%;
+          }
+          .pen {
+            display: none;
+          }
+          .creando {
+            margin-top: -140px;
+            padding: 0;
+          }
+          .creando-panel {
+            border-top-left-radius: 50% 110px;
+            border-top-right-radius: 50% 110px;
+            padding: 70px 0 42px;
+          }
+          .creando-title {
+            width: 96vw;
+          }
+          .creando-copy {
+            width: 84%;
+            font-size: 0.72rem;
+          }
+          .impacto {
+            margin-top: -1px;
+            padding: 46px 18px 72px;
+          }
+          .impacto-compose {
+            display: flex;
+            flex-direction: column;
+            aspect-ratio: auto;
+            gap: 30px;
+          }
+          .impacto-main {
+            position: static;
+            display: contents;
+          }
+          .team-row {
+            position: static;
+            width: 100%;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            order: 1;
+          }
+          .team-card.team-1,
+          .team-card.team-2,
+          .team-card.team-3 {
+            margin-top: 0;
+          }
+          .stats {
+            position: static;
+            width: 100%;
+            order: 2;
+          }
+          .stats h2 {
+            margin-bottom: 22px;
+            font-size: 2rem;
+          }
+          .stats-grid {
+            grid-template-columns: 1fr;
+            gap: 10px;
+          }
+          .stat-card,
+          .stat-card:last-child {
+            grid-column: auto;
+            aspect-ratio: auto;
+            min-height: 72px;
+            padding: 7px;
+          }
+          .stat-ico {
+            width: 58px;
+          }
+          .stat-card strong {
+            font-size: 1.8rem;
+          }
+          .stat-card span {
+            font-size: 0.72rem;
+          }
+          .impacto-pillar {
+            position: relative;
+            inset: auto;
+            width: 52%;
+            height: 330px;
+            margin: 0 auto;
+            order: 3;
+          }
+          .peak-bg {
+            left: -46%;
+            top: 18%;
+            width: 190%;
+            height: 100%;
+            object-fit: fill;
+          }
+          .orbit.o5 {
+            display: none;
+          }
+          .orbit-play:nth-child(n + 10) {
+            display: none;
+          }
+        }
+      `}</style>
+    </main>
+  );
+}
